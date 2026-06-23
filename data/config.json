@@ -1,0 +1,21 @@
+{
+  "siteName": "Taxi Žilina",
+  "siteUrl": "https://www.taxi-zilina.sk",
+  "tagline": "Nonstop taxislužba v Žiline a okolí",
+  "phone": "+421900000000",
+  "phoneDisplay": "+421 900 000 000",
+  "email": "objednavka@taxi-zilina.sk",
+  "address": {
+    "street": "Námestie Andreja Hlinku 1",
+    "city": "Žilina",
+    "postalCode": "010 01",
+    "country": "SK"
+  },
+  "geo": {
+    "latitude": 49.2231,
+    "longitude": 18.7394
+  },
+  "openingHours": "Mo-Su 00:00-24:00",
+  "priceFrom": "1,20",
+  "priceUnit": "€/km"
+}

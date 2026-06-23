@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "zilina",
+    "name": "Letisko Žilina",
+    "shortName": "Žilina",
+    "iata": "ILZ",
+    "location": "Dolný Hričov",
+    "distanceKm": 12,
+    "durationMin": 15,
+    "keywords": ["letisko žilina taxi", "transfer letisko žilina", "taxi dolný hričov letisko"]
+  },
+  {
+    "slug": "bratislava",
+    "name": "Letisko Bratislava",
+    "shortName": "Bratislava",
+    "iata": "BTS",
+    "location": "Bratislava",
+    "distanceKm": 200,
+    "durationMin": 135,
+    "keywords": ["taxi žilina bratislava letisko", "transfer žilina letisko bratislava"]
+  },
+  {
+    "slug": "vieden",
+    "name": "Letisko Viedeň",
+    "shortName": "Viedeň",
+    "iata": "VIE",
+    "location": "Schwechat",
+    "distanceKm": 320,
+    "durationMin": 210,
+    "keywords": ["taxi žilina viedeň letisko", "transfer žilina letisko viedeň"]
+  },
+  {
+    "slug": "katovice",
+    "name": "Letisko Katovice",
+    "shortName": "Katovice",
+    "iata": "KRK",
+    "location": "Balice",
+    "distanceKm": 280,
+    "durationMin": 195,
+    "keywords": ["taxi žilina katovice letisko", "transfer žilina krakow airport"]
+  },
+  {
+    "slug": "poprad",
+    "name": "Letisko Poprad-Tatry",
+    "shortName": "Poprad",
+    "iata": "TAT",
+    "location": "Poprad",
+    "distanceKm": 145,
+    "durationMin": 105,
+    "keywords": ["taxi žilina poprad letisko", "transfer tatry letisko"]
+  },
+  {
+    "slug": "kosice",
+    "name": "Letisko Košice",
+    "shortName": "Košice",
+    "iata": "KSC",
+    "location": "Košice",
+    "distanceKm": 310,
+    "durationMin": 210,
+    "keywords": ["taxi žilina košice letisko", "transfer žilina košice airport"]
+  },
+  {
+    "slug": "osrava",
+    "name": "Letisko Ostrava",
+    "shortName": "Ostrava",
+    "iata": "OSR",
+    "location": "Mošnov",
+    "distanceKm": 130,
+    "durationMin": 95,
+    "keywords": ["taxi žilina ostrava letisko", "transfer žilina mošnov"]
+  }
+]
