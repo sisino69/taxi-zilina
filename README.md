@@ -25,6 +25,17 @@ npm run serve      # lokálny náhľad na http://localhost:4321
 
 Po úprave spustite znova `npm run generate`.
 
+## Fotografie
+
+| Typ | Kam nahrať | Príklad |
+|-----|------------|---------|
+| Destinácie (trasy) | `assets/locations/{slug}.jpg` | `terchova.jpg` |
+| Tipy na výlet | `assets/tips/{slug}.jpg` | `terchova-vratna.jpg` |
+
+Tipy na výlet sa zobrazujú **iba** na `/tipy-na-vylet/`. Kým fotku nenahrajete, zobrazí sa placeholder.
+
+Alternatíva: v admin paneli nastavte URL fotky pri lokalite alebo v `data/trip-tips.json` pole `image`.
+
 ## Admin panel
 
 URL: `/admin/` · predvolené heslo: `taxi2026` (zmeňte cez env `ADMIN_PASSWORD` na Verceli)

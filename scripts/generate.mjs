@@ -87,8 +87,8 @@ for (const location of locations) {
 for (const airport of airports) generateAirportPage(airport);
 generateAdminPage();
 
-mkdirSync(join(dist, "assets"), { recursive: true });
 mkdirSync(join(dist, "assets", "locations"), { recursive: true });
+mkdirSync(join(dist, "assets", "tips"), { recursive: true });
 cpSync(join(root, "assets"), join(dist, "assets"), { recursive: true });
 generateSeoFiles();
 

@@ -1,16 +1,11 @@
 import { airports, config, escapeHtml, locations, pageUrl, tripTips, writePage } from "./utils.mjs";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "./schema.mjs";
 import { breadcrumbs, ctaBand, faqBlock, layout, routeCards } from "./layout.mjs";
-import { getLocationImage, getTipImage, photoCard } from "./media.mjs";
-
-function tipsForLocation(slug) {
-  return tripTips.filter((t) => t.locationSlug === slug).slice(0, 2);
-}
+import { getLocationImage, imgTag } from "./media.mjs";
 
 export function generateHomepage() {
   const okres = locations.filter((l) => l.region === "okres" && l.slug !== "zilina").slice(0, 8);
   const okolie = locations.filter((l) => l.region === "okolie").slice(0, 6);
-  const featuredTips = tripTips.slice(0, 4);
   const faqs = [
     { q: "Ako rýchlo príde taxi v Žiline?", a: "Pri objednávke v meste je priemerný príchod do 10–15 minút." },
     { q: "Robíte aj nočné jazdy?", a: "Áno, taxislužba funguje nonstop 24/7 vrátane sviatkov." },
@@ -45,10 +40,6 @@ export function generateHomepage() {
     <div class="stat reveal"><strong>${tripTips.length}</strong><span class="muted">tipov na výlet</span></div>
     <div class="stat reveal"><strong>${airports.length}</strong><span class="muted">letiskových transferov</span></div>
     <div class="stat reveal"><strong>24/7</strong><span class="muted">nonstop prevádzka</span></div>
-  </div></section>
-  <section class="section"><div class="container">
-    <div class="section-head reveal"><h2>Tipy na výlet v okolí</h2><a href="/tipy-na-vylet/">Všetky tipy</a></div>
-    <div class="photo-grid">${featuredTips.map((t) => photoCard(t, `/tipy-na-vylet/${t.slug}/`, t.duration)).join("")}</div>
   </div></section>
   <section class="section"><div class="container">
     <div class="section-head reveal"><h2>Obľúbené trasy z Žiliny</h2><a href="/destinacie/">Zobraziť všetky</a></div>
@@ -86,7 +77,6 @@ export function generateRoutePage(location, direction) {
   const reverseSlug = isTo ? `taxi-${location.slug}-zilina` : `taxi-zilina-do-${location.slug}`;
   const reverseLabel = isTo ? `${location.name} → Žilina` : `Žilina → ${location.name}`;
   const nearby = locations.filter((l) => l.slug !== location.slug && l.slug !== "zilina" && l.region === location.region).slice(0, 6);
-  const tips = tipsForLocation(location.slug);
   const image = getLocationImage(location);
   const faqs = [
     { q: `Koľko stojí taxi do ${location.name}?`, a: `Orientačne ${location.distanceKm} km × ${config.priceFrom} ${config.priceUnit}. Presnú cenu potvrdí dispečing.` },
@@ -94,13 +84,9 @@ export function generateRoutePage(location, direction) {
     { q: "Viezete aj v noci?", a: "Áno, nonstop vrátane víkendov a sviatkov." },
   ];
 
-  const tipsBlock = tips.length
-    ? `<section class="section reveal"><div class="container"><h2>Tipy na výlet v ${escapeHtml(location.name)}</h2><div class="photo-grid">${tips.map((t) => photoCard(t, `/tipy-na-vylet/${t.slug}/`, t.duration)).join("")}</div></div></section>`
-    : "";
-
   const body = `
   <section class="hero hero--photo reveal">
-    <div class="photo-hero"><img src="${image}" alt="${escapeHtml(location.name)}" loading="eager"><div class="photo-hero__overlay"></div></div>
+    <div class="photo-hero">${imgTag(image, location.name, "eager")}<div class="photo-hero__overlay"></div></div>
     <div class="container hero--photo__content">
       <nav class="breadcrumb">${breadcrumbs([{ label: "Domov", href: "/" }, { label: "Destinácie", href: "/destinacie/" }, { label: h1, href: `/${slug}/` }])}</nav>
       <h1>${escapeHtml(h1)}</h1><p class="lead">${escapeHtml(description)}</p>
@@ -115,7 +101,6 @@ export function generateRoutePage(location, direction) {
     <article class="panel"><h3>Čas jazdy</h3><p><strong>cca ${location.durationMin} min</strong></p></article>
     <article class="panel"><h3>Región</h3><p><strong>${escapeHtml(location.district)}</strong></p></article>
   </div></section>
-  ${tipsBlock}
   <section class="section reveal"><div class="container"><h2>Ďalšie trasy v okolí</h2><div class="routes-grid">${routeCards(nearby, "taxi-zilina-do-")}</div></div></section>
   ${faqBlock(faqs)}${ctaBand(`Taxi ${location.name}`, config.phoneDisplay)}`;
 
@@ -180,7 +165,7 @@ export function generateHubPages() {
     title: "Taxi destinácie zo Žiliny | Všetky obce a mestá",
     description: "Kompletný zoznam taxi trás zo Žiliny do obcí okresu Žilina a okolia.",
     canonicalPath: "/destinacie/",
-    body: `<section class="hero hero--with-bg reveal"><div class="container"><h1>Všetky taxi destinácie zo Žiliny</h1><p class="lead">Každá destinácia má vlastnú SEO stránku s fotkou a tipmi na výlet.</p></div></section>
+    body: `<section class="hero hero--with-bg reveal"><div class="container"><h1>Všetky taxi destinácie zo Žiliny</h1><p class="lead">Každá destinácia má vlastnú SEO stránku.</p></div></section>
     <section class="section"><div class="container reveal"><h2>Okres Žilina (${okres.length})</h2><div class="dest-grid">${okres.map((l) => `<a class="chip" href="/taxi-zilina-do-${l.slug}/">${escapeHtml(l.name)}</a>`).join("")}</div></div></section>
     <section class="section"><div class="container reveal"><h2>Okolie (${okolie.length})</h2><div class="dest-grid">${okolie.map((l) => `<a class="chip" href="/taxi-zilina-do-${l.slug}/">${escapeHtml(l.name)}</a>`).join("")}</div></div></section>`,
     navCurrent: "destinacie",

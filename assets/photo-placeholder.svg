@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Fotografia bude doplnená">
+  <rect width="800" height="500" fill="#17233a"/>
+  <rect x="40" y="40" width="720" height="420" rx="20" fill="#0b1220" stroke="#f5b942" stroke-width="2" stroke-dasharray="12 8"/>
+  <text x="400" y="240" text-anchor="middle" fill="#9aa8bd" font-family="Segoe UI, sans-serif" font-size="28">Fotografia pripravená na nahratie</text>
+  <text x="400" y="280" text-anchor="middle" fill="#f5b942" font-family="Segoe UI, sans-serif" font-size="18">assets/locations alebo assets/tips</text>
+</svg>

@@ -1,6 +1,6 @@
 import { config, escapeHtml, pageUrl, phoneTel, siteUrl, trackUrl } from "./utils.mjs";
 import { localBusinessSchema, websiteSchema } from "./schema.mjs";
-import { getLocationImage } from "./media.mjs";
+import { routeCardImage } from "./media.mjs";
 
 export function layout({ title, description, canonicalPath, body, schema = [], navCurrent = "", ogImage = "" }) {
   const canonical = pageUrl(canonicalPath);
@@ -98,7 +98,7 @@ export function routeCards(items, prefix, suffix = "") {
     .map(
       (item) =>
         `<a class="route-card reveal" href="/${prefix}${item.slug}${suffix}/">
-          <div class="route-card__thumb"><img src="${getLocationImage(item)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async"></div>
+          <div class="route-card__thumb">${routeCardImage(item)}</div>
           <div class="route-card__content"><strong>${escapeHtml(item.name)}</strong><small>${item.distanceKm} km · cca ${item.durationMin} min</small></div>
         </a>`
     )

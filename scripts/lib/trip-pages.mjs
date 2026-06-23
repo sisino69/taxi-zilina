@@ -1,7 +1,7 @@
 import { config, escapeHtml, findLocation, pageUrl, tripTips, writePage } from "./utils.mjs";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "./schema.mjs";
 import { breadcrumbs, ctaBand, faqBlock, layout } from "./layout.mjs";
-import { getLocationImage, getTipImage, photoCard } from "./media.mjs";
+import { getTipImage, imgTag, photoCard } from "./media.mjs";
 
 export function generateTripTipsHub() {
   const cards = tripTips
@@ -38,7 +38,7 @@ export function generateTripTipPage(tip) {
 
   const body = `
   <section class="hero hero--photo reveal">
-    <div class="photo-hero"><img src="${image}" alt="${escapeHtml(tip.title)}" loading="eager"><div class="photo-hero__overlay"></div></div>
+    <div class="photo-hero">${imgTag(image, tip.title, "eager")}<div class="photo-hero__overlay"></div></div>
     <div class="container hero--photo__content">
       <nav class="breadcrumb">${breadcrumbs([{ label: "Domov", href: "/" }, { label: "Tipy na výlet", href: "/tipy-na-vylet/" }, { label: tip.title, href: `/${slug}/` }])}</nav>
       <h1>${escapeHtml(tip.title)}</h1>
