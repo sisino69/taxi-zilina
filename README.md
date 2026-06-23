@@ -25,28 +25,25 @@ npm run serve      # lokálny náhľad na http://localhost:4321
 
 Po úprave spustite znova `npm run generate`.
 
-## Fotografie
-
-| Typ | Kam nahrať | Príklad |
-|-----|------------|---------|
-| Destinácie (trasy) | `assets/locations/{slug}.jpg` | `terchova.jpg` |
-| Tipy na výlet | `assets/tips/{slug}.jpg` | `terchova-vratna.jpg` |
-
-Tipy na výlet sa zobrazujú **iba** na `/tipy-na-vylet/`. Kým fotku nenahrajete, zobrazí sa placeholder.
-
-Alternatíva: v admin paneli nastavte URL fotky pri lokalite alebo v `data/trip-tips.json` pole `image`.
-
-## Admin panel
+## Admin panel (úprava miest a obsahu)
 
 URL: `/admin/` · predvolené heslo: `taxi2026` (zmeňte cez env `ADMIN_PASSWORD` na Verceli)
 
-- správa lokalít a fotiek (URL obrázka)
-- tipy na výlet
-- kontakty, IČO, Google Maps, Facebook (`sameAs`)
+Web je **statický** — obsah sa generuje z JSON súborov v `data/`. Admin panel:
 
-Pre produkčné ukladanie nastavte na Verceli:
-- `ADMIN_PASSWORD` – vlastné heslo
-- `GITHUB_TOKEN` – token s právom `repo` (uloží zmeny do GitHubu → auto deploy)
+1. upravíte lokality, tipy alebo kontakty
+2. kliknete **Uložiť** → zapíše sa `data/locations.json` (alebo `config.json`, `trip-tips.json`)
+3. Vercel spustí `npm run generate` a prebuildí HTML (cca 1–2 min)
+
+**Lokality:** každá položka vytvorí 2 stránky — `/taxi-zilina-do-{slug}/` a `/taxi-{slug}-zilina/`.
+
+**Lokálny vývoj** (bez GitHub tokenu): po uložení spustite `npm run generate`.
+
+**Produkcia na Verceli** — nastavte env premenné:
+- `ADMIN_PASSWORD` — vlastné heslo
+- `GITHUB_TOKEN` — token s právom `repo` (ukladá JSON do GitHubu → auto deploy)
+
+Fotky sú zatiaľ vypnuté; neskôr ich môžeme znova zapnúť.
 
 ## GEO checklist
 

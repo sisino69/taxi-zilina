@@ -61,14 +61,38 @@ export async function saveJson(name, data, message) {
   const { token } = githubConfig();
   if (token) {
     await writeGitHubFile(`data/${name}`, content, message);
-    return { mode: "github", message: "Uložené do GitHubu. Vercel spustí nový deploy do 1–2 min." };
+    return {
+      mode: "github",
+      message: "Uložené do GitHubu. Vercel pregeneruje statické stránky do 1–2 min.",
+    };
   }
   mkdirSync(dataDir, { recursive: true });
   writeFileSync(join(dataDir, name), content, "utf8");
-  return { mode: "local", message: "Uložené lokálne. Spustite npm run generate." };
+  return {
+    mode: "local",
+    message: "Uložené lokálne. Spustite npm run generate a nasaďte znova.",
+  };
 }
 
-export function loadAllData() {
+export async function loadAllData() {
+  const { token } = githubConfig();
+  if (token) {
+    try {
+      const [locationsFile, tipsFile, configFile] = await Promise.all([
+        readGitHubFile("data/locations.json"),
+        readGitHubFile("data/trip-tips.json"),
+        readGitHubFile("data/config.json"),
+      ]);
+      return {
+        locations: JSON.parse(locationsFile.content),
+        tripTips: JSON.parse(tipsFile.content),
+        config: JSON.parse(configFile.content),
+      };
+    } catch (error) {
+      console.warn("GitHub read failed, using bundled data:", error.message);
+    }
+  }
+
   return {
     locations: readLocalJson("locations.json"),
     tripTips: readLocalJson("trip-tips.json"),

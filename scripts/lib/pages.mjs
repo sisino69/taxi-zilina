@@ -1,8 +1,6 @@
 import { airports, config, escapeHtml, locations, pageUrl, tripTips, writePage } from "./utils.mjs";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "./schema.mjs";
 import { breadcrumbs, ctaBand, faqBlock, layout, routeCards } from "./layout.mjs";
-import { getLocationImage, imgTag } from "./media.mjs";
-
 export function generateHomepage() {
   const okres = locations.filter((l) => l.region === "okres" && l.slug !== "zilina").slice(0, 8);
   const okolie = locations.filter((l) => l.region === "okolie").slice(0, 6);
@@ -77,7 +75,6 @@ export function generateRoutePage(location, direction) {
   const reverseSlug = isTo ? `taxi-${location.slug}-zilina` : `taxi-zilina-do-${location.slug}`;
   const reverseLabel = isTo ? `${location.name} → Žilina` : `Žilina → ${location.name}`;
   const nearby = locations.filter((l) => l.slug !== location.slug && l.slug !== "zilina" && l.region === location.region).slice(0, 6);
-  const image = getLocationImage(location);
   const faqs = [
     { q: `Koľko stojí taxi do ${location.name}?`, a: `Orientačne ${location.distanceKm} km × ${config.priceFrom} ${config.priceUnit}. Presnú cenu potvrdí dispečing.` },
     { q: "Ako dlho trvá jazda?", a: `Typicky cca ${location.durationMin} minút (${location.distanceKm} km).` },
@@ -85,9 +82,8 @@ export function generateRoutePage(location, direction) {
   ];
 
   const body = `
-  <section class="hero hero--photo reveal">
-    <div class="photo-hero">${imgTag(image, location.name, "eager")}<div class="photo-hero__overlay"></div></div>
-    <div class="container hero--photo__content">
+  <section class="hero hero--with-bg reveal">
+    <div class="container">
       <nav class="breadcrumb">${breadcrumbs([{ label: "Domov", href: "/" }, { label: "Destinácie", href: "/destinacie/" }, { label: h1, href: `/${slug}/` }])}</nav>
       <h1>${escapeHtml(h1)}</h1><p class="lead">${escapeHtml(description)}</p>
       <div class="hero-actions">
@@ -105,7 +101,7 @@ export function generateRoutePage(location, direction) {
   ${faqBlock(faqs)}${ctaBand(`Taxi ${location.name}`, config.phoneDisplay)}`;
 
   writePage(slug, layout({
-    title, description, canonicalPath: `/${slug}/`, ogImage: image, body,
+    title, description, canonicalPath: `/${slug}/`, body,
     schema: [
       breadcrumbSchema([
         { label: "Domov", href: "/", schemaUrl: pageUrl("/") },
