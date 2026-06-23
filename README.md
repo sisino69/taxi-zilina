@@ -25,6 +25,22 @@ npm run serve      # lokálny náhľad na http://localhost:4321
 
 Po úprave spustite znova `npm run generate`.
 
-## Nasadenie
+## Admin panel
 
-Nahrajte obsah priečinka `dist/` na hosting (Netlify, Cloudflare Pages, VPS). Nastavte doménu v `data/config.json` pred generovaním.
+URL: `/admin/` · predvolené heslo: `taxi2026` (zmeňte cez env `ADMIN_PASSWORD` na Verceli)
+
+- správa lokalít a fotiek (URL obrázka)
+- tipy na výlet
+- kontakty, IČO, Google Maps, Facebook (`sameAs`)
+
+Pre produkčné ukladanie nastavte na Verceli:
+- `ADMIN_PASSWORD` – vlastné heslo
+- `GITHUB_TOKEN` – token s právom `repo` (uloží zmeny do GitHubu → auto deploy)
+
+## GEO checklist
+
+Po nasadení doplňte v admin paneli alebo `data/config.json`:
+- skutočný telefón a e-mail
+- IČO / DIČ
+- Google Maps URL
+- Facebook / Instagram URL do `sameAs`

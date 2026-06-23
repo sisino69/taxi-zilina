@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "terchova-vratna",
+    "title": "Terchová a Vrátna dolina",
+    "locationSlug": "terchova",
+    "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Najznámejšia turistická oblasť v okolí Žiliny – Jánošíkove diery, lanovky vo Vrátnej a chata na Grúni.",
+    "highlights": ["Jánošíkove diery", "Vrátna Freezone", "Rozhledna na Polom", "Chata na Grúni"],
+    "duration": "celý deň",
+    "season": "jar – jeseň (zima lyžovanie)",
+    "taxiNote": "Z Žiliny cca 30 minút. Vhodné aj pre skorý ranný odchod na túru."
+  },
+  {
+    "slug": "rajecka-dolina",
+    "title": "Rajecká dolina a kúpele",
+    "locationSlug": "rajecka-teplice",
+    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Wellness v Rajeckých Tepliciach, hrad Lietava a romantické obce Rajeckej doliny.",
+    "highlights": ["Rajecké Teplice Aphrodite", "Hrad Lietava", "Rajecká Lesná", "Kúpele a wellness"],
+    "duration": "pol dňa – víkend",
+    "season": "celoročne",
+    "taxiNote": "Taxi z Žiliny do Rajeckých Teplíc za cca 25 minút."
+  },
+  {
+    "slug": "strečno-hrad",
+    "title": "Strečno a hrad Strečno",
+    "locationSlug": "strecno",
+    "image": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Ikona Považia – hrad nad Váhom, ferrata a krátke pešie trasy vhodné aj pre rodiny.",
+    "highlights": ["Hrad Strečno", "Ferrata Hradná", "Výhľady na Váh", "Plavba po Váhu"],
+    "duration": "2–4 hodiny",
+    "season": "máj – október",
+    "taxiNote": "Krátka jazda z Žiliny, ideálna kombinácia s taxi späť po túre."
+  },
+  {
+    "slug": "cicmany",
+    "title": "Čičmany – ľudová architektúra",
+    "locationSlug": "cicmany",
+    "image": "https://images.unsplash.com/photo-1518780669617-497c321c0c34?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Unikátna obec s ornamentmi na domoch, jedna z najkrajších dedín na Slovensku.",
+    "highlights": ["Maľované domy", "Skanzen", "Pokojná prechádzka", "Fotogenické miesta"],
+    "duration": "2–3 hodiny",
+    "season": "celoročne",
+    "taxiNote": "Cca 40 minút z Žiliny, vhodné aj ako zastávka pri výlete do Martina."
+  },
+  {
+    "slug": "martin-turiec",
+    "title": "Martin a Turiec",
+    "locationSlug": "martin",
+    "image": "https://images.unsplash.com/photo-1476514525535-07fb3b4d5ee1?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Mesto pod Tatrami – múzeá, Turčianska galéria, Vrútky a okolité turistické trasy.",
+    "highlights": ["Slovenské múzeum", "Martinské hole", "Jasovská jaskyňa (v okolí)", "Centrum Martina"],
+    "duration": "celý deň",
+    "season": "celoročne",
+    "taxiNote": "Taxi Žilina – Martin za cca 35 minút, nonstop dostupnosť."
+  },
+  {
+    "slug": "liptov-aquapark",
+    "title": "Liptov – Tatralandia a aquaparky",
+    "locationSlug": "liptovsky-mikulas",
+    "image": "https://images.unsplash.com/photo-1576013551627-0ccacbf1a67d?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Rodinný výlet do Liptovského Mikuláša – aquaparky, Demänovská dolina a jaskyne.",
+    "highlights": ["Tatralandia", "Jasná", "Demänovská ľadová jaskyňa", "Galvaniho jaskyňa"],
+    "duration": "celý deň",
+    "season": "celoročne",
+    "taxiNote": "Diaľková trasa z Žiliny, odporúčame objednať fixnú cenu vopred."
+  },
+  {
+    "slug": "mala-fatra",
+    "title": "Malá Fatra – Kriváne a Vrátna",
+    "locationSlug": "varin",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Túry v Národnom parku Malá Fatra, vrchol Kriváň a panorámy nad Žilinskou kotlinou.",
+    "highlights": ["Veľký Kriváň", "Snilovské sedlo", "Rozhľadne", "Horské chaty"],
+    "duration": "celý deň",
+    "season": "jún – október",
+    "taxiNote": "Výstup z Varína alebo Terchovej – taxi vás doveze presne na štart trasy."
+  },
+  {
+    "slug": "zilina-centrum",
+    "title": "Žilina – historické centrum",
+    "locationSlug": "zilina",
+    "image": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=80",
+    "summary": "Mariánske námestie, Budatínsky hrad, Považské múzeum a promenáda pri Váhu.",
+    "highlights": ["Mariánske námestie", "Budatínsky hrad", "Považská galéria", "Vážska promenáda"],
+    "duration": "2–4 hodiny",
+    "season": "celoročne",
+    "taxiNote": "Mestské taxi po Žiline alebo transfer z hotela na námestie."
+  }
+]

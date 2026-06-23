@@ -1,0 +1,4 @@
+feat: GEO fixes, animácie, tipy na výlet a admin panel
+
+Oprav sitemap URL, rozšír llms.txt, pridaj schema WebSite/sameAs,
+fotky na trasách, 8 tipov na výlet, animácie a admin API pre správu obsahu.
